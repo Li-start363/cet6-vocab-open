@@ -1,0 +1,14 @@
+-------------------------------------------------------------------------------
+NOTE ON SCOPE / 适用范围说明
+
+This MIT license covers the CODE in this repository only — the HTML/JS tool,
+the build scripts, and the documentation.
+
+It does NOT license third-party data. Each data source keeps its own license;
+see README.md 「数据来源与许可 / Data provenance & licensing」 and the
+`third_party/` directory. In particular, data derived from eslsoft/engra
+remains under the MIT License of that project (third_party/engra/LICENSE.txt).
+
+本 MIT 许可只覆盖**本仓库的代码**（工具 HTML/JS、构建脚本、文档），
+不覆盖第三方数据。各数据源保留其原有许可，见 README.md
+「数据来源与许可」与 `third_party/` 目录。

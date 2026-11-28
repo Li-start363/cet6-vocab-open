@@ -35,6 +35,8 @@
 
 上游许可原文在 `third_party/engra/LICENSE.txt`（MIT，Copyright © 2023 Ambor）。
 
+许可的**适用范围说明**（哪些算代码、哪些算数据）单独放在 [`NOTICE`](NOTICE) 里，这样 `LICENSE` 保持纯 MIT 正文、GitHub 能正确识别许可。
+
 ### 逐词覆盖率（机器生成，分母 5308）
 
 | 字段 | 有内容 | 占比 |
