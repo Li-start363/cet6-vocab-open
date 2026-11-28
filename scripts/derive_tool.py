@@ -104,10 +104,14 @@ cut(r"\.stk \.mn \.x\.egx\{[^}]*\}\n\.stk \.mn \.x\.egx \.egz\{[^}]*\}\n", '', 1
 # 【护栏】开源版与个人版若在同一浏览器里打开，共用存储键会互相覆盖进度
 #        （两份的词表并不完全相同，串了会把对方的标记写坏）。
 #        改成 cet6open-*，物理隔离。
+# 【踩坑 2026-11-28】第一版只列了 4 个键，漏了 'cet6-rev-v1'（快速复习队列，
+#   是当天新加的功能引入的）→ 开源版与个人版的快速复习队列会互相覆盖。
+#   教训：隔离清单要按「grep 全部 localStorage 字面键」生成，不能凭记忆列。
 for old, new in (("'cet6-triage-v2'", "'cet6open-triage-v1'"),
                  ("'cet6-srs-v1'", "'cet6open-srs-v1'"),
                  ("'cet6-tts-v1'", "'cet6open-tts-v1'"),
-                 ("'cet6-pos-v1'", "'cet6open-pos-v1'")):
+                 ("'cet6-pos-v1'", "'cet6open-pos-v1'"),
+                 ("'cet6-rev-v1'", "'cet6open-rev-v1'")):
     cut(re.escape(old), new, 1, 0, '存储键隔离 ' + old.strip("'"))
 
 # ---------- 11. 标题改名，避免与个人版混淆 ----------
@@ -125,7 +129,7 @@ open(OUT, 'w', encoding='utf-8').write(src)
 # 派生时已改写成只读词根拆解、不再碰任何第三方助记表。
 BANNED = ['MNEM', 'EG_FOLD', 'collapseEg', 'armEgTimer', 'toggleEg', 'speakSentence',
           'exspk', 'egx', 'egTr', 'egIdx', 'usex',
-          'cet6-triage-v2', 'cet6-srs-v1', 'cet6-tts-v1', 'cet6-pos-v1']   # 旧存储键也不许剩
+          'cet6-triage-v2', 'cet6-srs-v1', 'cet6-tts-v1', 'cet6-pos-v1', 'cet6-rev-v1']   # 旧存储键也不许剩
 bad = []
 for b in BANNED:
     # 只查非数据区（DATA 行除外），避免词表里恰好含这些字母组合
