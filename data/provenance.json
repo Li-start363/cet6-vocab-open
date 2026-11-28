@@ -1,0 +1,40 @@
+{
+ "_说明": "数据来源审计记录。数字由下列命令实测得出，不在 README 里手写。",
+ "_测量时间": "2026-11-28",
+ "match_root": {
+  "仓库": "https://github.com/lnkDrop/Match-Root",
+  "license": "无 license 声明（GitHub API license 字段为 null，仓库内无 LICENSE 文件）",
+  "根义表总键数": 605,
+  "其中仅来自该项目的键数": 456,
+  "处置": "开源版全部剔除，不进 data.js",
+  "测量命令": "比对 根义表_mr_gloss.json['root'] 与 engra 原生 roots/*.yml 的键集合差集",
+  "样例被剔除的键": [
+   "vinc",
+   "vict",
+   "form",
+   "prehend",
+   "struct",
+   "od"
+  ]
+ },
+ "engra": {
+  "仓库": "https://github.com/eslsoft/engra",
+  "license": "MIT（third_party/engra/LICENSE.txt，Copyright (c) 2023 Ambor）",
+  "上游自述": "README 待办清单含已完成项「从公开渠道爬取单词词根的数据并补充到词根库中」",
+  "我们的核实状态": "未独立核实其 words.csv 中音标与释义的原始出处；如实告知，不声称无瑕疵"
+ },
+ "评估后未采用": {
+  "skywind3000/ECDICT": {
+   "license": "MIT",
+   "未采用原因": "其 README 自述释义取自网上第三方词汇表、音标由爬虫取得，权属链条不清"
+  },
+  "Wiktionary(zh+en)": {
+   "license": "CC BY-SA 4.0（站点 rightsinfo 实测）",
+   "未采用原因": "会把整份数据变成同许可 + 强制署名 + 下游传染；覆盖率只多几个百分点"
+  }
+ },
+ "已核实为干净但未采用": {
+  "Princeton WordNet 3.0": "Princeton License，可自由使用分发，需保留声明",
+  "CMU Pronouncing Dictionary": "BSD 类许可，保留版权声明即可"
+ }
+}
